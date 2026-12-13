@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kian Duan (YZ Duan) — Computer science educator researching artificial intelligence, machine learning, and intelligent landslide prediction.">
+<title>YZ Duan · Kian — Personal Homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a192f; --card:#112240; --card-h:#1a2f4f;
+  --mint:#64ffda; --txt:#ccd6f6; --dim:#8892b0; --line:#233554;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--txt);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--mint);color:var(--navy)}
+
+.topbar{display:none;position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(10,25,47,.92);backdrop-filter:blur(10px);padding:16px 24px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:var(--mono);color:var(--mint);font-weight:600}
+.menu-btn{background:none;border:1px solid var(--mint);color:var(--mint);border-radius:4px;padding:6px 10px;font-family:var(--mono);font-size:.8rem;cursor:pointer}
+
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:36%;max-width:400px;min-width:290px;display:flex;flex-direction:column;justify-content:center;padding:0 5vw 0 7vw;z-index:10}
+.logo{font-family:var(--mono);font-size:1.4rem;color:var(--txt);margin-bottom:18px}
+.logo b{color:var(--mint)}
+.sidebar h1{font-size:clamp(2.4rem,4.2vw,3.6rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+.sidebar .sub{font-size:clamp(1rem,1.5vw,1.2rem);color:var(--dim);margin-top:12px}
+.sidebio{color:var(--dim);font-size:.92rem;max-width:330px;margin-top:18px;line-height:1.7}
+.socials{display:flex;gap:16px;margin-top:22px}
+.socials a{font-family:var(--mono);font-size:.8rem;color:var(--dim);transition:color .2s,transform .2s}
+.socials a:hover{color:var(--mint);transform:translateY(-2px)}
+.side-mail{font-family:var(--mono);font-size:.8rem;color:var(--dim);margin-top:18px}
+.side-mail a{color:var(--mint)}
+.nav{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.nav a{font-family:var(--mono);font-size:.92rem;color:var(--dim);padding-left:28px;position:relative;transition:color .2s}
+.nav a:before{content:"";position:absolute;left:0;top:50%;width:20px;height:1px;background:var(--line);transition:width .25s,background .25s}
+.nav a:hover,.nav a.active{color:var(--mint)}
+.nav a:hover:before,.nav a.active:before{width:28px;background:var(--mint)}
+
+.main{margin-left:36%}
+section{max-width:1040px;padding:76px 44px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.sec-tag{font-family:var(--mono);font-size:.92rem;color:var(--mint);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.sec-tag:after{content:"";flex:1;height:1px;background:var(--line);max-width:200px}
+.sec-tag .n{color:var(--dim)}
+h2.sec-title{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-bottom:22px}
+h3.sub{font-size:1.3rem;font-weight:600;margin-bottom:14px}
+.muted{color:var(--dim)}
+
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:24px}
+.stats .s b{font-family:var(--mono);font-size:2rem;color:var(--mint);display:block;line-height:1}
+.stats .s span{font-family:var(--mono);font-size:.74rem;color:var(--dim);letter-spacing:.08em}
+.prose{color:var(--dim);font-size:.98rem;max-width:680px;line-height:1.85}
+.prose strong{color:var(--txt)}
+.skills{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;max-width:700px}
+.skills span{font-family:var(--mono);font-size:.76rem;color:var(--mint);background:rgba(100,255,218,.06);border:1px solid rgba(100,255,218,.25);padding:5px 11px;border-radius:4px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:30px}
+.block h4{font-family:var(--mono);font-size:.82rem;color:var(--mint);letter-spacing:.08em;margin-bottom:14px;text-transform:uppercase}
+.item{border-left:1px solid var(--line);padding:0 0 18px 18px;margin-left:3px;position:relative}
+.item:last-child{padding-bottom:0}
+.item:before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.item .when{font-family:var(--mono);font-size:.78rem;color:var(--mint)}
+.item h5{font-size:1rem;color:var(--txt);margin:4px 0 2px;font-weight:600}
+.item .org{color:var(--dim);font-size:.88rem}
+
+.list{display:flex;flex-direction:column;gap:14px}
+.entry{border-left:1px solid var(--line);padding-left:18px;position:relative}
+.entry:before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.entry .when{font-family:var(--mono);font-size:.76rem;color:var(--mint)}
+.entry h4{font-size:.98rem;color:var(--txt);margin:3px 0 2px;font-weight:600;line-height:1.45}
+.entry .org{font-size:.85rem;color:var(--dim)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-top:16px;transition:background .2s,border-color .2s}
+.mini:hover{background:var(--card-h);border-color:var(--mint)}
+.mini h4{font-size:.98rem;margin-bottom:6px}
+.mini p{font-size:.85rem;color:var(--dim);line-height:1.7}
+
+.bigmail{font-size:clamp(1.5rem,3.4vw,2.6rem);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:8px;transition:color .2s;display:inline-block;word-break:break-all}
+.bigmail:hover{color:var(--mint)}
+
+footer{text-align:center;padding:26px 20px;color:var(--dim);font-family:var(--mono);font-size:.76rem;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .topbar{display:flex}
+  .sidebar{position:relative;width:100%;max-width:none;min-width:0;padding:104px 24px 30px}
+  .sidebio,.socials,.side-mail,.nav{display:none}
+  .sidebar.open .nav,.sidebar.open .socials,.sidebar.open .side-mail{display:flex}
+  .sidebar.open .nav{margin-top:20px}
+  .main{margin-left:0}
+  section{padding:52px 24px;min-height:auto}
+  .two{grid-template-columns:1fr;gap:28px}
+  .stats{gap:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">&lt;YZ Duan /&gt;</div>
+  <button class="menu-btn" id="menuBtn">Menu</button>
+</div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">&lt;<b>YZ</b> Duan /&gt;</div>
+  <h1>YZ Duan</h1>
+  <div class="sub">Kian · Computer Science Educator · AI Research</div>
+  <p class="sidebio">Researching artificial intelligence, machine learning, and intelligent prediction of landslide hazards; teaching at Shangluo Vocational &amp; Technical College.</p>
+  <div class="socials">
+    <a href="mailto:453401643@qq.com">EMAIL</a>
+    <a href="#work">RESEARCH</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+  <div class="side-mail">✉ <a href="mailto:453401643@qq.com">453401643@qq.com</a></div>
+  <nav class="nav" id="nav">
+    <a href="#about">About</a>
+    <a href="#work">Research</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+  <section id="about">
+    <div class="sec-tag"><span class="n">01.</span> About Me</div>
+    <h2 class="sec-title">Hello, I'm Kian <span class="muted">(YZ Duan).</span></h2>
+    <div class="stats">
+      <div class="s"><b>3</b><span>PAPERS</span></div>
+      <div class="s"><b>4</b><span>GRANTED PATENTS</span></div>
+      <div class="s"><b>1</b><span>TEXTBOOK</span></div>
+    </div>
+    <p class="prose">
+      I am a computer science educator at <strong>Shangluo Vocational &amp; Technical College</strong>, with research interests in
+      <strong>artificial intelligence, machine learning, and intelligent prediction of landslide hazards</strong>.
+      I hold an M.S. in Computer Applied Technology from Northwest University and previously worked as a digital IC verification engineer
+      at HiSilicon (Shanghai). I teach courses in big data, cloud computing, and artificial intelligence, and have authored three papers,
+      been granted four invention patents, and published one textbook. Based in Shangluo, Shaanxi, China.
+    </p>
+    <div class="skills">
+      <span>Python</span><span>Java</span><span>Go</span><span>Linux</span><span>Docker</span><span>VMware</span>
+      <span>Hadoop</span><span>Hive</span><span>HBase</span><span>Flink</span><span>Machine Learning</span><span>Deep Learning</span><span>Cloud Computing</span>
+    </div>
+    <div class="two">
+      <div class="block">
+        <h4>Education</h4>
+        <div class="item"><div class="when">2019.09 – 2022.06</div><h5>M.S., Computer Applied Technology</h5><div class="org">Northwest University (NWU)</div></div>
+        <div class="item"><div class="when">2015.09 – 2019.06</div><h5>B.S., Electronic Commerce</h5><div class="org">Xi'an University of Posts and Telecommunications (XUPT)</div></div>
+      </div>
+      <div class="block">
+        <h4>Experience</h4>
+        <div class="item"><div class="when">2023.09 – Present</div><h5>Computer Science Educator</h5><div class="org">Shangluo Vocational &amp; Technical College</div></div>
+        <div class="item"><div class="when">2022.07 – 2023.06</div><h5>Digital IC Verification Engineer</h5><div class="org">HiSilicon (Shanghai) Technology Co., Ltd.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-tag"><span class="n">02.</span> Research Output</div>
+    <h2 class="sec-title">Papers, Patents &amp; Book</h2>
+    <div class="two">
+      <div class="block">
+        <h4>Papers</h4>
+        <div class="list">
+          <div class="entry reveal"><div class="when">2025</div><h4>Intelligent Recognition of Qinling Historical and Cultural Heritage Based on Artificial Intelligence</h4><div class="org">3rd Qinling Forum International Conference on History, Culture and Ecology</div></div>
+          <div class="entry reveal"><div class="when">2022</div><h4>Landslide Displacement Prediction Based on Hybrid Machine Learning</h4><div class="org">Northwest University · Master's Thesis</div></div>
+          <div class="entry reveal"><div class="when">2022</div><h4>A Hybrid Particle Swarm Optimization Algorithm Based on Intuitionistic Fuzzy Entropy</h4><div class="org">Acta Electronica Sinica</div></div>
+        </div>
+        <div class="mini reveal">
+          <h4>Fundamentals of Information Technology and Artificial Intelligence</h4>
+          <p>Aviation Industry Press · 1st Edition, April 2026<br>ISBN 978-7-5165-4557-7 · 404,000 characters</p>
+        </div>
+      </div>
+      <div class="block">
+        <h4>Invention Patents</h4>
+        <div class="list">
+          <div class="entry reveal"><div class="when">GRANTED</div><h4>A 3D Image Registration Method and Application Based on an EDF-DE Model</h4><div class="org">Wang Yi, Li Jing, Peng Yubo, Zhou Lin, YZ Duan · Northwest University</div></div>
+          <div class="entry reveal"><div class="when">GRANTED</div><h4>A Landslide Displacement Prediction Method Based on SVR-LSTM Hybrid Deep Learning</h4><div class="org">Wang Yi, YZ Duan, Zhang Maosheng, Peng Yubo, Wang Kanqi · Northwest University</div></div>
+          <div class="entry reveal"><div class="when">GRANTED</div><h4>A Landslide Displacement Prediction Method Based on Multi-Topology Hierarchical Collaborative Particle Swarm LSTM</h4><div class="org">Wang Kanqi, Wang Yi, Zhang Maosheng, YZ Duan, Li Jing, Li Xiaomeng · Northwest University</div></div>
+          <div class="entry reveal"><div class="when">GRANTED</div><h4>A Landslide Displacement Prediction Method Based on Intuitionistic Fuzzy Entropy-Mother PSO-LSTM</h4><div class="org">Wang Yi, Wang Kanqi, Zhang Maosheng, Li Jing, YZ Duan, Li Xiaomeng · Northwest University</div></div>
+          <div class="entry reveal"><div class="when">PUBLISHED</div><h4>A CNN-GRU Landslide Displacement Prediction Method and Application Based on a Squeeze-Excitation Network</h4><div class="org">Wang Yi, Li Jing, Zhou Lin, Peng Yubo, YZ Duan, Zhang Penghui · Northwest University</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="prose" style="margin-top:24px">Selected as a candidate for the <strong>2026 Western Region Special Talent Development Program</strong> (China Scholarship Council).</p>
+  </section>
+
+  <section id="contact">
+    <div class="sec-tag"><span class="n">03.</span> Contact</div>
+    <h2 class="sec-title">Let's Get in Touch</h2>
+    <p class="prose" style="margin-bottom:26px">Whether it is academic exchange, teaching collaboration, or any other inquiry, feel free to write to me. I usually respond promptly.</p>
+    <a class="bigmail" href="mailto:453401643@qq.com">453401643@qq.com</a>
+    <div class="block" style="margin-top:36px">
+      <h4>Professional Certifications</h4>
+      <div class="skills">
+        <span>Teacher Qualification Certificate (Higher Education)</span><span>System Analyst</span><span>Software Design Engineer</span><span>Network Administrator</span><span>CET-6 (College English Test Band 6)</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> YZ Duan (Kian)</footer>
+</main>
+
+<script>
+(function(){
+  document.getElementById('year').textContent=new Date().getFullYear();
+  var mb=document.getElementById('menuBtn'),sb=document.getElementById('sidebar');
+  mb.addEventListener('click',function(){sb.classList.toggle('open');mb.textContent=sb.classList.contains('open')?'Close':'Menu';});
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  links.forEach(function(a){a.addEventListener('click',function(){sb.classList.remove('open');mb.textContent='Menu';});});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{threshold:.35});
+  document.querySelectorAll('main section[id]').forEach(function(s){so.observe(s);});
+})();
+</script>
+</body>
+</html>
